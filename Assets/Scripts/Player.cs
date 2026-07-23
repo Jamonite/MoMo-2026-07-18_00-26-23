@@ -1,19 +1,13 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
     public static Player Instance { get; private set; }
 
-    [SerializeField] private float movingspeed = 5f;
-
-
-
+    [SerializeField] private float movingSpeed = 5f;
     private Rigidbody2D rb;
     private float minMovingSpeed = 0.01f;
     private bool isRunning = false;
-    private Vector2 moveInput;
-
     private void Awake()
     {
         Instance = this;
@@ -27,7 +21,7 @@ public class Player : MonoBehaviour
     {
         Vector2 inputVector = GameInput.Instance.GetMovementVector();
         inputVector = inputVector.normalized;
-        rb.MovePosition(rb.position + inputVector * (movingspeed * Time.fixedDeltaTime));
+        rb.MovePosition(rb.position + inputVector * (movingSpeed * Time.fixedDeltaTime));
 
 
         if (Mathf.Abs(inputVector.x) > minMovingSpeed || Mathf.Abs(inputVector.y) > minMovingSpeed)
